@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAHİL dəniz limanı | Rəsmi Səhifə</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="logo.png" alt="Sahil Limanı Logo">
+            </div>
+            <ul>
+                <li><a href="#">Ana Səhifə</a></li>
+                <li><a href="#haqqimizda">Haqqımızda</a></li>
+                <li><a href="#seyahatler">Səyahətlər</a></li>
+                <li><a href="#elaqe">Əlaqə</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Dənizin qəlbinə səyahət</h1>
+        <p>Sahil Limanı ilə Xəzərin huzurunu kəşf edin.</p>
+        <button onclick="generateTicket()">Bilet Əldə Et</button>
+    </section>
+
+    <section class="about-section" id="haqqimizda">
+        <div class="about-container">
+            <div class="about-content">
+                <h2>Haqqımızda</h2>
+                <div class="about-text-wrapper">
+                    <p><strong>SAHİL dəniz limanı</strong> olaraq, biz Xəzər dənizinin bənzərsiz gözəlliyini hər kəs üçün əlçatan edirik. Müasir texnologiyalar və peşəkar heyətimizlə gəzintiləri unudulmaz xatirəyə çeviririk.</p>
+                    <p>Missiyamız minimalist və müasir xidmət anlayışı ilə dəniz nəqliyyatı sahəsində yüksək standartlar müəyyən etməkdir. Sizin rahatlığınız bizim prioritetimizdir.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item"><h3>10+</h3><p>İllik Təcrübə</p></div>
+                    <div class="stat-item"><h3>25+</h3><p>Müasir Gəmi</p></div>
+                    <div class="stat-item"><h3>100K+</h3><p>Xoşbəxt Sərnişin</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trips-section" id="seyahatler">
+        <div class="container">
+            <h2 class="section-title">Səyahət Növləri</h2>
+            <div class="trips-grid">
+                
+                <div class="trip-card">
+                    <div class="trip-image">
+                        <img src="https://images.unsplash.com/photo-1544911845-1f34a3eb46b1?q=80&w=600&auto=format&fit=crop" alt="Günbatımı">
+                        <span class="trip-price">15 AZN</span>
+                    </div>
+                    <div class="trip-info">
+                        <h3>Romantik Günbatımı</h3>
+                        <p>Xəzərin qızılı üfüqlərində 1 saatlıq unudulmaz axşam gəzintisi.</p>
+                        <button class="btn-small" onclick="generateTicket()">İndi Al</button>
+                    </div>
+                </div>
+
+                <div class="trip-card">
+                    <div class="trip-image">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600&auto=format&fit=crop" alt="Bakı">
+                        <span class="trip-price">10 AZN</span>
+                    </div>
+                    <div class="trip-info">
+                        <h3>Şəhər Panoraması</h3>
+                        <p>Bakının müasir memarlığını dənizdən seyr etmək şansı.</p>
+                        <button class="btn-small" onclick="generateTicket()">İndi Al</button>
+                    </div>
+                </div>
+
+                <div class="trip-card">
+                    <div class="trip-image">
+                        <img src="https://images.unsplash.com/photo-1567899378494-47b22a2ae96a?q=80&w=600&auto=format&fit=crop" alt="Yaxta">
+                        <span class="trip-price">VIP</span>
+                    </div>
+                    <div class="trip-info">
+                        <h3>Özəl Yaxta İcarəsi</h3>
+                        <p>Daha fərdi və lüks təcrübə istəyənlər üçün xüsusi xidmət.</p>
+                        <button class="btn-small" onclick="generateTicket()">İndi Al</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+   <footer id="elaqe" style="background: #2c3e50; color: white; padding: 40px 10%; text-align: center; margin-top: 50px;">
+    <h3>Əlaqə</h3>
+    <p style="margin: 10px 0;">Bakı şəhəri, Sahil limanı, Terminal 1</p>
+    <p style="font-size: 20px; font-weight: bold; color: #3498db;">Tel: 070-807-40-07</p>
+    <hr style="margin: 20px 0; border: 0; border-top: 1px solid rgba(255,255,255,0.1);">
+    <p style="font-size: 13px; opacity: 0.6;">&copy; 2026 SAHİL dəniz limanı. Bütün hüquqlar qorunur.</p>
+</footer>
+    </footer>
+
+    <div id="ticket-section" style="display: none; position: absolute; left: -9999px;">
+        <div class="ticket-container" id="printableTicket">
+            <div class="ticket-left">
+                <img src="logo.png" alt="Sahil Logo" class="ticket-logo">
+                <div class="ticket-info" id="ticketData"></div>
+            </div>
+            <div class="ticket-right">
+                <div class="qr-code-box">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=SAHIL-PORT-2026" alt="QR">
+                </div>
+                <p class="ticket-id">№ 000123</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
